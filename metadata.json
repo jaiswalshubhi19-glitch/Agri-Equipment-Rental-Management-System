@@ -1,0 +1,6 @@
+{
+  "name": "Dharti Agri Rentals",
+  "description": "Unified farm machinery rental platform for Indore covering voice intake, fair queue scheduling, offline operator job cards, zero-GST billing, digital khata, small tools, maintenance, and owner analytics.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

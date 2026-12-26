@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Dharti Agri Rentals",
+  "short_name": "Dharti Agri",
+  "description": "Farm machinery rental operations, offline operator job cards, fair queue scheduling, and zero-GST digital khata.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf9f5",
+  "theme_color": "#1e3a2f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

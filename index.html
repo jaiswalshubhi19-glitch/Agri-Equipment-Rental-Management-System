@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dharti Agri Rentals — Machinery Operations &amp; Khata</title>
+    <meta name="description" content="Unified farm machinery rental platform for Indore covering voice intake, fair queue scheduling, offline operator job cards, zero-GST billing, digital khata, small tools, maintenance, and owner analytics." />
+    <meta property="og:title" content="Dharti Agri Rentals — Machinery Operations & Khata" />
+    <meta property="og:description" content="From first call to final payment after harvest. Built for Dharti Agri Rentals, Indore." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1e3a2f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Dharti Agri" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        var root = document.getElementById('root');
+        var appUrl = 'http://localhost:3000/';
+        var renderLauncherCard = function (checking) {
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#faf9f5;color:#1c241e;font-family:system-ui,-apple-system,sans-serif;">' +
+            '<div style="max-width:460px;width:100%;background:#ffffff;border:1px solid #e2e0d8;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">' +
+            '<h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#1e3a2f;">Dharti Agri Rentals</h1>' +
+            '<p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#4a534c;">' +
+            (checking
+              ? 'Checking if the local server is already running at <code>http://localhost:3000</code>…'
+              : 'Opening <code>index.html</code> directly as a file cannot start the app server or database.') +
+            '</p>' +
+            '<div style="background:#f3f1ea;border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#2c352e;">' +
+            '<strong>How to open the app:</strong><br/>' +
+            '1. Double-click <strong><code>Open Dharti Agri.bat</code></strong> in this folder.<br/>' +
+            '2. Your browser will open automatically at <strong><code>http://localhost:3000</code></strong>.<br/>' +
+            '3. On mobile (same Wi-Fi), open the Mobile / LAN URL shown in that window.' +
+            '</div>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<a href="' + appUrl + '" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:9px;background:#1e3a2f;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;">Open http://localhost:3000</a>' +
+            '<button type="button" onclick="window.__checkDhartiServer()" style="padding:10px 14px;border-radius:9px;background:#ffffff;color:#1c241e;border:1px solid #c9c6bc;font-size:13px;font-weight:500;cursor:pointer;">Retry</button>' +
+            '</div>' +
+            '</div></div>';
+        };
+        window.__checkDhartiServer = function () {
+          renderLauncherCard(true);
+          fetch('http://localhost:3000/api/health')
+            .then(function (r) {
+              if (r.ok) window.location.replace(appUrl);
+              else renderLauncherCard(false);
+            })
+            .catch(function () {
+              renderLauncherCard(false);
+            });
+        };
+        window.__checkDhartiServer();
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
